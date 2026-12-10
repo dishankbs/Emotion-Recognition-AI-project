@@ -14,7 +14,7 @@ import { InteractiveButton } from './common/InteractiveButton';
 
 export function Navbar({ activeTab, setActiveTab, darkMode, setDarkMode, backendHealth, onOpenMetrics }) {
   const navItems = [
-    { id: 'multimodal', label: 'Trimodal Studio', icon: Layers, badge: 'Flagship' },
+    { id: 'multimodal', label: 'Trimodal Studio', icon: Layers },
     { id: 'face', label: 'Face Lab', icon: Camera },
     { id: 'audio', label: 'Voice Lab', icon: Mic },
     { id: 'text', label: 'Text Lab', icon: Type },
@@ -32,19 +32,9 @@ export function Navbar({ activeTab, setActiveTab, darkMode, setDarkMode, backend
           <div className="btn-press w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center shadow-sm">
             <Sparkles className="w-4 h-4 text-indigo-400 dark:text-cyan-600" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-heading font-extrabold text-base text-slate-900 dark:text-white tracking-tight">
-                AffectAI
-              </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#151C28] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
-                Trimodal Research
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:block">
-              Cross-Modal Affect Recognition Platform
-            </p>
-          </div>
+          <span className="font-heading font-extrabold text-base text-slate-900 dark:text-white tracking-tight">
+            AffectAI
+          </span>
         </div>
 
         {/* Navigation Tabs */}
@@ -92,7 +82,7 @@ export function Navbar({ activeTab, setActiveTab, darkMode, setDarkMode, backend
               <>
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-slate-700 dark:text-slate-300 font-medium hidden sm:inline text-[11px]">
-                  CPU Online
+                  Online
                 </span>
               </>
             ) : (

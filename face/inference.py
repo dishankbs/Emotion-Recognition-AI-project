@@ -1,8 +1,23 @@
 import os
+import sys
 import cv2
 import argparse
 
 from .predictor import FaceEmotionPredictor, CLASS_NAMES
+
+
+def _open_camera(camera_index: int):
+    if sys.platform.startswith("win"):
+        cap = cv2.VideoCapture(camera_index, cv2.CAP_DSHOW)
+    elif sys.platform.startswith("linux"):
+        cap = cv2.VideoCapture(camera_index, cv2.CAP_V4L2)
+    else:
+        cap = cv2.VideoCapture(camera_index)
+
+    if not cap.isOpened():
+        cap.release()
+        cap = cv2.VideoCapture(camera_index)
+    return cap
 
 
 def run_webcam(
@@ -33,9 +48,7 @@ def run_webcam(
     if face_cascade.empty():
         raise RuntimeError(f"Failed to load Haar cascade from {cascade_file}")
 
-    cap = cv2.VideoCapture(camera_index, cv2.CAP_V4L2)
-    if not cap.isOpened():
-        cap = cv2.VideoCapture(camera_index)
+    cap = _open_camera(camera_index)
 
     if not cap.isOpened():
         raise RuntimeError("Could not open webcam. Check camera permissions or index.")

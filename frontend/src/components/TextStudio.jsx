@@ -53,17 +53,9 @@ export function TextStudio() {
       
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2.5 mb-1.5">
-          <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
-            Natural Language Emotion Lab
-          </h2>
-          <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#151C28] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-            all-MiniLM-L6-v2 + MLP (Phase 4)
-          </span>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
-          Encodes conversational utterances and sentences into 512-dim affect embeddings using distilled self-attention transformers trained on GoEmotions Ekman mappings.
-        </p>
+        <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
+          Text Lab
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -121,7 +113,7 @@ export function TextStudio() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin" />
-                  <span>Computing MiniLM Transformer Embeddings...</span>
+                  <span>Analyzing Text...</span>
                 </>
               ) : (
                 <>

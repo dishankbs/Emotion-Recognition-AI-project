@@ -34,6 +34,7 @@ export function MultimodalStudio() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [resetCount, setResetCount] = useState(0);
 
   // Text presets for rapid demonstration
   const presets = [
@@ -98,6 +99,7 @@ export function MultimodalStudio() {
     setTextVal('');
     setResult(null);
     setError(null);
+    setResetCount((c) => c + 1);
   };
 
   const emotionMeta = result ? getEmotionMeta(result.emotion) : null;
@@ -108,17 +110,9 @@ export function MultimodalStudio() {
       {/* Header & Status Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5 mb-1.5">
-            <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
-              Trimodal Cross-Modal Studio
-            </h2>
-            <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#151C28] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-              Interactive Lab
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
-            Simultaneously evaluates Vision (Face), Acoustics (Voice), and Semantics (Text) with graceful single-modality fallback.
-          </p>
+          <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
+            Trimodal Studio
+          </h2>
         </div>
 
         {/* Active Modalities Counter Pill */}
@@ -146,9 +140,10 @@ export function MultimodalStudio() {
         <SpotlightCard className="p-6 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-heading font-bold text-sm">
             <Camera className="w-4 h-4 text-slate-400" />
-            <span>1. Visual Modality (Face)</span>
+            <span>Face</span>
           </div>
           <WebcamCapture
+            key={`face-${resetCount}`}
             onCapture={(blob) => setFaceBlob(blob)}
             title="Webcam or Photo"
           />
@@ -158,11 +153,12 @@ export function MultimodalStudio() {
         <SpotlightCard className="p-6 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-heading font-bold text-sm">
             <Mic className="w-4 h-4 text-slate-400" />
-            <span>2. Acoustic Modality (Speech)</span>
+            <span>Voice</span>
           </div>
           <AudioInputControl
+            key={`audio-${resetCount}`}
             onAudioReady={(blob) => setAudioBlob(blob)}
-            title="Microphone or WAV File"
+            title="Microphone or Audio File"
           />
         </SpotlightCard>
 
@@ -172,7 +168,7 @@ export function MultimodalStudio() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-heading font-bold text-sm">
                 <Type className="w-4 h-4 text-slate-400" />
-                <span>3. Language Modality (Text)</span>
+                <span>Text</span>
               </div>
               <span className="text-xs font-mono font-semibold text-slate-400">
                 {textVal.length} chars
@@ -183,7 +179,7 @@ export function MultimodalStudio() {
               rows={4}
               value={textVal}
               onChange={(e) => setTextVal(e.target.value)}
-              placeholder="Type or paste a spoken utterance / conversational phrase..."
+              placeholder="Type or paste a phrase..."
               className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D14] border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors shadow-inner resize-none font-normal"
             />
 
@@ -248,12 +244,12 @@ export function MultimodalStudio() {
           {loading ? (
             <>
               <div className="w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin" />
-              <span>Cross-Modal Attention Computing...</span>
+              <span>Analyzing Emotion...</span>
             </>
           ) : (
             <>
               <Zap className="w-4 h-4 text-slate-950" />
-              <span>Analyze Multimodal Affect ({activeCount} / 3 Modalities Active)</span>
+              <span>Analyze Emotion ({activeCount} / 3 Active)</span>
             </>
           )}
         </InteractiveButton>
@@ -350,7 +346,7 @@ export function MultimodalStudio() {
           {result.individual_predictions && Object.keys(result.individual_predictions).length > 0 && (
             <div className="space-y-4">
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-                Individual Modality Standalone Predictions (Prior to Cross-Modal Attention)
+                Individual Predictions
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {['face', 'audio', 'text'].map((mod) => {

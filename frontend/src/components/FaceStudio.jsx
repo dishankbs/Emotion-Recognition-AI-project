@@ -84,17 +84,9 @@ export function FaceStudio() {
       
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2.5 mb-1.5">
-          <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
-            Facial Emotion Recognition Lab
-          </h2>
-          <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#151C28] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-            ResNet-18 (Phase 1)
-          </span>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
-          Extracts facial action unit cues using our 512-dim ResNet-18 convolutional backbone with automated Haar cascade face localization.
-        </p>
+        <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
+          Face Lab
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -122,12 +114,12 @@ export function FaceStudio() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin" />
-                  <span>Classifying Facial Action Units...</span>
+                  <span>Analyzing Face...</span>
                 </>
               ) : (
                 <>
                   <Zap className="w-4 h-4 text-slate-950" />
-                  <span>Analyze Facial Emotion</span>
+                  <span>Analyze Face Emotion</span>
                 </>
               )}
             </InteractiveButton>
@@ -212,7 +204,7 @@ export function FaceStudio() {
                 No Facial Prediction Yet
               </h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                Capture a photo using your webcam or upload a facial image, then click <strong>Analyze Facial Emotion</strong>.
+                Capture a photo using your webcam or upload a facial image, then click <strong>Analyze Face Emotion</strong>.
               </p>
             </SpotlightCard>
           )}

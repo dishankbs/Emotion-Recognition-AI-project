@@ -1,8 +1,24 @@
 import os
+import sys
 import cv2
 import torch
 from torchvision import transforms
 from model import FaceEmotionEncoder
+
+
+def open_webcam(camera_index: int = 0):
+    """Open webcam using the most reliable OS-specific VideoCapture backend."""
+    if sys.platform.startswith("win"):
+        cap = cv2.VideoCapture(camera_index, cv2.CAP_DSHOW)
+    elif sys.platform.startswith("linux"):
+        cap = cv2.VideoCapture(camera_index, cv2.CAP_V4L2)
+    else:
+        cap = cv2.VideoCapture(camera_index)
+
+    if not cap.isOpened():
+        cap.release()
+        cap = cv2.VideoCapture(camera_index)
+    return cap
 
 def run_webcam():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -37,10 +53,7 @@ def run_webcam():
         print(f"Error: Failed to load Haar cascade classifier from {cascade_file}")
         return
 
-    # Open webcam via Video4Linux2 backend for Ubuntu
-    cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
-    if not cap.isOpened():
-        cap = cv2.VideoCapture(0)
+    cap = open_webcam(0)
 
     if not cap.isOpened():
         print("Error: Could not open webcam. Check camera permissions or index.")

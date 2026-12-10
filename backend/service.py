@@ -70,8 +70,10 @@ class EmotionRecognitionService:
             raise ValueError("Invalid image file format or corrupted bytes.")
 
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        # Equalize contrast only for Haar detection so dim webcam frames localize reliably.
+        detect_gray = cv2.equalizeHist(gray)
         faces = self.face_cascade.detectMultiScale(
-            gray, scaleFactor=1.2, minNeighbors=4, minSize=(30, 30)
+            detect_gray, scaleFactor=1.15, minNeighbors=4, minSize=(30, 30)
         )
 
         if len(faces) > 0:

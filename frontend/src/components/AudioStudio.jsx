@@ -52,17 +52,9 @@ export function AudioStudio() {
       
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2.5 mb-1.5">
-          <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
-            Speech Emotion Acoustics Lab
-          </h2>
-          <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#151C28] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-            Log-Mel Spectrogram CNN (Phase 2B)
-          </span>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal">
-          Extracts 128-channel Log-Mel Spectrogram features from 16kHz speech waveforms to classify vocal pitch, cadence, and acoustic arousal.
-        </p>
+        <h2 className="text-2xl sm:text-3xl font-heading font-black text-slate-900 dark:text-white tracking-tight">
+          Voice Lab
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -90,12 +82,12 @@ export function AudioStudio() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-slate-950/30 border-t-slate-950 rounded-full animate-spin" />
-                  <span>Computing Mel Spectrogram Features...</span>
+                  <span>Analyzing Voice...</span>
                 </>
               ) : (
                 <>
                   <Zap className="w-4 h-4 text-slate-950" />
-                  <span>Analyze Speech Emotion</span>
+                  <span>Analyze Voice Emotion</span>
                 </>
               )}
             </InteractiveButton>
@@ -167,7 +159,7 @@ export function AudioStudio() {
                 No Audio Speech Prediction Yet
               </h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                Record a brief voice clip or upload a `.wav` file, then click <strong>Analyze Speech Emotion</strong>.
+                Record a brief voice clip or upload a .wav file, then click <strong>Analyze Voice Emotion</strong>.
               </p>
             </SpotlightCard>
           )}

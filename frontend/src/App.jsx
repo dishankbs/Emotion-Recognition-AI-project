@@ -8,7 +8,6 @@ import { TextStudio } from './components/TextStudio';
 import { SystemOverviewModal } from './components/SystemOverviewModal';
 import { AmbientBackground } from './components/AmbientBackground';
 import { getHealth } from './services/api';
-import { Sparkles, Layers, Cpu } from 'lucide-react';
 
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -110,25 +109,18 @@ export function App() {
         />
 
         {/* Modern Frosted Translucent Footer */}
-        <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#080B10]/70 backdrop-blur-2xl py-8 text-xs text-slate-500 transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#080B10]/70 backdrop-blur-2xl py-6 text-xs text-slate-500 transition-colors duration-300">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="font-heading font-black text-slate-900 dark:text-white">
-                Multimodal AffectAI
+                AffectAI
               </span>
-              <span>•</span>
-              <span className="text-slate-600 dark:text-slate-400">Trimodal Emotion Recognition (Face + Speech + Text)</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-slate-600 dark:text-slate-400">Emotion Recognition Studio</span>
             </div>
 
-            <div className="flex items-center gap-3 text-slate-400 font-mono text-[11px]">
-              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#111622] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">PyTorch 2.0+</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#111622] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">ResNet-18</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#111622] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">MiniLM-L6</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#111622] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800">4-Head Attention</span>
-            </div>
-
-            <div className="text-[11px] text-slate-400 font-medium font-mono">
-              Academic Research Capstone Project
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              Face • Voice • Text
             </div>
           </div>
         </footer>
